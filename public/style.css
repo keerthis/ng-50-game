@@ -1,0 +1,398 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.screen {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Login Screen */
+.login-container {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 500px;
+    margin: 20px;
+}
+
+.login-container h1 {
+    color: #667eea;
+    margin-bottom: 0.5rem;
+    font-size: 2.5rem;
+}
+
+.login-container h2 {
+    color: #764ba2;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.login-container p {
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+#usernameInput {
+    padding: 1rem;
+    font-size: 1.1rem;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#usernameInput:focus {
+    border-color: #667eea;
+}
+
+button {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.instructions {
+    text-align: left;
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+.instructions h3 {
+    color: #667eea;
+    margin-bottom: 1rem;
+}
+
+.instructions ul {
+    list-style-position: inside;
+    color: #333;
+    line-height: 1.8;
+}
+
+.instructions strong {
+    color: #764ba2;
+    background: #ffd700;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* Game Screen */
+#gameScreen {
+    background: transparent;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    max-width: 800px;
+    width: 90%;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#heroIndicator {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #333;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.progress-info {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #667eea;
+}
+
+#gameContainer {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    background: #000;
+}
+
+/* Mobile Controls */
+#mobileControls {
+    margin-top: 2rem;
+}
+
+.dpad {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+}
+
+.dpad-btn {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 3px solid #667eea;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+.dpad-btn:active {
+    background: #667eea;
+    color: white;
+}
+
+.dpad-up {
+    top: 10px;
+    left: 70px;
+}
+
+.dpad-down {
+    bottom: 10px;
+    left: 70px;
+}
+
+.dpad-left {
+    left: 10px;
+    top: 70px;
+}
+
+.dpad-right {
+    right: 10px;
+    top: 70px;
+}
+
+/* Win Screen */
+.win-container {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 600px;
+    margin: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.birthday-banner {
+    font-size: 3rem;
+    background: linear-gradient(135deg, #667eea, #764ba2, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: slideDown 1s ease-out;
+    margin-bottom: 1rem;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.win-message {
+    font-size: 1.5rem;
+    color: #333;
+    margin: 2rem 0;
+}
+
+/* Confetti */
+#confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    opacity: 0;
+    animation: confettiFall linear infinite;
+}
+
+@keyframes confettiFall {
+    0% {
+        top: -10%;
+        opacity: 1;
+        transform: rotate(0deg);
+    }
+    100% {
+        top: 110%;
+        opacity: 0.8;
+        transform: rotate(720deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .login-container {
+        padding: 2rem;
+        margin: 10px;
+    }
+
+    .login-container h1 {
+        font-size: 2rem;
+    }
+
+    .login-container h2 {
+        font-size: 1.2rem;
+    }
+
+    .game-header {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+
+    .birthday-banner {
+        font-size: 2rem;
+    }
+
+    .win-container {
+        padding: 2rem;
+        margin: 10px;
+    }
+
+    #gameContainer canvas {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-container h1 {
+        font-size: 1.5rem;
+    }
+
+    .birthday-banner {
+        font-size: 1.5rem;
+    }
+
+    .dpad {
+        width: 180px;
+        height: 180px;
+    }
+
+    .dpad-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+
+    .dpad-up {
+        top: 10px;
+        left: 65px;
+    }
+
+    .dpad-down {
+        bottom: 10px;
+        left: 65px;
+    }
+
+    .dpad-left {
+        left: 10px;
+        top: 65px;
+    }
+
+    .dpad-right {
+        right: 10px;
+        top: 65px;
+    }
+}
+
+/* Print QR Code styling (optional) */
+@media print {
+    body {
+        background: white;
+    }
+
+    .screen {
+        display: block;
+    }
+
+    #gameScreen,
+    #winScreen {
+        display: none;
+    }
+}

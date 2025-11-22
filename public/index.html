@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pixel Mosaic Reveal - Happy 50th Birthday!</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Phaser 3 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+
+    <!-- Socket.io Client -->
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="screen">
+        <div class="login-container">
+            <h1>🎨 Pixel Mosaic Reveal</h1>
+            <h2>Birthday Party Game</h2>
+            <p>Work together to reveal the hidden photo!</p>
+
+            <form id="loginForm">
+                <input
+                    type="text"
+                    id="usernameInput"
+                    placeholder="Enter your name"
+                    maxlength="20"
+                    required
+                    autocomplete="off"
+                />
+                <button type="submit">Join Game</button>
+            </form>
+
+            <div class="instructions">
+                <h3>How to Play:</h3>
+                <ul>
+                    <li>🕹️ Move around the grid to reveal the photo</li>
+                    <li>🎯 Work together with other players</li>
+                    <li>🚧 Avoid grey blockers (unless you're the hero!)</li>
+                    <li>👑 The birthday person should use username: <strong>HERO50</strong></li>
+                    <li>🎉 Reveal 100% to win!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen hidden">
+        <div class="game-header">
+            <div class="player-info">
+                <span id="playerName"></span>
+                <span id="heroIndicator" class="hidden">👑 HERO MODE</span>
+            </div>
+            <div class="progress-info">
+                <span>Revealed: <span id="revealPercentage">0</span>%</span>
+            </div>
+        </div>
+
+        <div id="gameContainer"></div>
+
+        <!-- Mobile Controls -->
+        <div id="mobileControls" class="hidden">
+            <div class="dpad">
+                <button class="dpad-btn dpad-up" data-direction="up">▲</button>
+                <button class="dpad-btn dpad-down" data-direction="down">▼</button>
+                <button class="dpad-btn dpad-left" data-direction="left">◄</button>
+                <button class="dpad-btn dpad-right" data-direction="right">►</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Win Screen -->
+    <div id="winScreen" class="screen hidden">
+        <div class="win-container">
+            <h1 class="birthday-banner">🎉 Happy 50th Birthday! 🎉</h1>
+            <div id="confetti-container"></div>
+            <p class="win-message">You revealed the entire photo!</p>
+            <button id="resetBtn" class="hidden">Play Again (Admin)</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
